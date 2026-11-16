@@ -1,10 +1,11 @@
-# 2026 Project 15: A knowledge graph of learning resources in practice
-
-Follows on from 2025 Project 18: Mining the potential of knowledge graphs for metadata on training
+# TRAINER: Training Resources AI-driveN Exploration Repository
 
 [![PyPI - Version](https://img.shields.io/pypi/v/elixir-training-mcp.svg?logo=pypi&label=PyPI&logoColor=silver)](https://pypi.org/project/elixir-training-mcp/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/elixir-training-mcp.svg?logo=python&label=Python&logoColor=silver)](https://pypi.org/project/elixir-training-mcp/)
 [![Generate paper PDF](https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-metadata/actions/workflows/paper.yml/badge.svg)](https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-metadata/actions/workflows/paper.yml)
+
+From ELIXIR BioHackathon Europe 2026 Project 15: A knowledge graph of learning resources in practice.
+Follows on from 2025 Project 18: Mining the potential of knowledge graphs for metadata on training.
 
 This project integrates the metadata of ELIXIR training resources (materials, courses, events and their instructors, harvested weekly from [TeSS](https://tess.elixir-europe.org), the [Galaxy Training Network](https://training.galaxyproject.org) and the [SciLifeLab Training Portal](https://training.scilifelab.se)) in a single knowledge graph, served by a [QLever](https://github.com/ad-freiburg/qlever) SPARQL endpoint with example queries and a VoID description of its schema. The graph is made AI agent ready with an [MCP](https://modelcontextprotocol.io) server, which lets agents find relevant example queries and classes, run SPARQL queries, and show interactive views of the trainings, along with a chat agent using it.
 
