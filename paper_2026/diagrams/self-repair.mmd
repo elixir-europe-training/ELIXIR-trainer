@@ -1,0 +1,24 @@
+%%{ init: { "theme": "neutral", "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#ffffff",
+    "primaryTextColor": "#1f2328",
+    "lineColor": "#1f2328",
+    "secondaryColor": "#e5f1ff",
+    "tertiaryColor": "#f8fcff",
+    "nodeBorder": "#1f2328",
+    "edgeLabelBackground": "#ffffff"
+} } }%%
+%% Two stacked lanes linked as a loop. The repair lane is declared first so that Mermaid renders it second
+flowchart TB
+    subgraph repair["Repair, GitHub Actions"]
+        direction LR
+        issue["GitHub issue<br/>one per failure"] --> agent["Agent finds<br/>the root cause"] -- code fix --> pr["Pull request<br/>Run harvest workflow"] --> review["Maintainer<br/>review and merge"]
+    end
+
+    subgraph update["Weekly update, cron on the server"]
+        direction LR
+        harvest["Harvest each source<br/>validated in staging"] --> index["Build new index,<br/>swap roll back if unhealthy"] --> reload["Reload VoID and examples<br/>redeploy the API"]
+    end
+
+    update -. failure .-> repair
+    repair -. merged fix .-> update

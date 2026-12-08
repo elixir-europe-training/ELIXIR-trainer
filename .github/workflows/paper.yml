@@ -33,39 +33,17 @@ jobs:
     - name: Install Mermaid CLI
       run: npm i -g @mermaid-js/mermaid-cli
 
-    - name: Install pdfcrop (for trimming PDF margins)
-      run: sudo apt-get update && sudo apt-get install -y texlive-extra-utils
-
-    - name: Render and crop Mermaid diagrams
+    # Mermaid CLI fits the PDF page to the diagram, no cropping needed
+    - name: Render Mermaid diagrams
       shell: bash
       run: |
           set -euo pipefail
           echo '{ "args": ["--no-sandbox","--disable-setuid-sandbox"] }' > puppeteer-config.json
-          shopt -s globstar nullglob
-
-          found=false
-          for f in paper_2026/diagrams/**/*.mmd paper_2026/diagrams/*.mmd; do
-            [ -e "$f" ] || continue
-            found=true
-            base="${f%.*}"
-            echo "Rendering $f -> ${base}.pdf"
-            mmdc -p puppeteer-config.json -i "$f" -o "${base}.pdf" --pdfFit --scale 1.2
-            echo "Cropping ${base}.pdf -> ${base}.cropped.pdf"
-            pdfcrop "${base}.pdf" "${base}.cropped.pdf" >/dev/null
+          for f in paper_2026/diagrams/*.mmd; do
+            echo "Rendering $f -> ${f%.mmd}.pdf"
+            mmdc -p puppeteer-config.json -i "$f" -o "${f%.mmd}.pdf" --scale 1.2
           done
-
-          if [ "$found" = false ]; then
-            echo "No .mmd files found under paper_2026/diagrams/, skipping render."
-          fi
-
-    - name: List generated diagrams
-      run: ls -la paper_2026/diagrams || true
-
-    - name: Ensure cropped PDFs exist
-      run: |
-        compgen -G "paper_2026/diagrams/*.cropped.pdf" >/dev/null || { echo "No cropped PDFs generated!"; exit 1; }
-        echo "Cropped PDFs found:"
-        ls -1 paper_2026/diagrams/*.cropped.pdf
+          ls -la paper_2026/diagrams
 
     - uses: kohlerdominik/docker-run-action@v2.0.0
       with:

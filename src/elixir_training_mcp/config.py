@@ -24,8 +24,8 @@ class Settings(BaseSettings):
 
     # Embedded LanceDB vector store, rebuilt at startup from the examples and VoID of the endpoint
     lancedb_path: Path = Path("data/lancedb")
-    # Small, open (Apache 2.0) and multilingual embedding model, run with ONNX by fastembed (int8 weights, 1.1 GB)
-    embedding_model: str = "Qwen/Qwen3-Embedding-0.6B-Q"
+    # Small, open (MIT) and multilingual E5 embedding model, run with ONNX by fastembed (int8 weights, 118 MB)
+    embedding_model: str = "intfloat/multilingual-e5-small"
     # Downloaded models, kept across restarts (fastembed only downloads a model missing from it)
     fastembed_cache_path: Path = Path("data/fastembed")
     retrieved_docs: int = 5

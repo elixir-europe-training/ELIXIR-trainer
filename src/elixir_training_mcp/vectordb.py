@@ -9,6 +9,7 @@ from typing import Any, Literal
 import lancedb
 import numpy as np
 from fastembed import TextEmbedding
+from fastembed.common.model_description import ModelSource, PoolingType
 from lancedb.embeddings import TextEmbeddingFunction, get_registry, register
 from lancedb.pydantic import LanceModel, Vector
 
@@ -20,6 +21,17 @@ logger = logging.getLogger(__name__)
 TABLE = "docs"
 DocType = Literal["example", "class"]
 
+# The default model is not in the list of fastembed: register it with the int8 weights of its repository (118 MB)
+E5_SMALL = "intfloat/multilingual-e5-small"
+TextEmbedding.add_custom_model(
+    model=E5_SMALL,
+    pooling=PoolingType.MEAN,
+    normalization=True,
+    sources=ModelSource(hf=E5_SMALL),
+    dim=384,
+    model_file="onnx/model_qint8_avx512_vnni.onnx",
+)
+
 
 @cache
 def fastembed_model(name: str) -> TextEmbedding:
@@ -29,19 +41,24 @@ def fastembed_model(name: str) -> TextEmbedding:
 
 @register("fastembed")
 class FastEmbedEmbeddings(TextEmbeddingFunction):
-    """fastembed model, with an instruction before queries (none before documents) as expected by Qwen3 embeddings"""
+    """fastembed model, with the `query: ` and `passage: ` prefixes expected by the E5 embeddings"""
 
     name: str = settings.embedding_model
-    query_instruction: str = "Given a question, retrieve relevant SPARQL query examples and classes schemas"
 
     def ndims(self) -> int:
         return TextEmbedding.get_embedding_size(self.name)
 
     def compute_query_embeddings(self, query: str, *args: Any, **kwargs: Any) -> list[np.ndarray | None]:
-        return self.generate_embeddings([f"Instruct: {self.query_instruction}\nQuery:{query}"])
+        return self._embed([f"query: {query}"])
 
     def generate_embeddings(self, texts: list[str] | np.ndarray, *args: Any, **kwargs: Any) -> list[np.ndarray | None]:
-        return list(fastembed_model(self.name).embed(list(texts)))
+        """Embeddings of the documents"""
+        return self._embed([f"passage: {text}" for text in texts])
+
+    def _embed(self, texts: list[str]) -> list[np.ndarray | None]:
+        # One text per batch: a batch is padded to its longest text, which multiplies the memory used with the
+        # long classes schemas, without being faster on CPU
+        return list(fastembed_model(self.name).embed(texts, batch_size=1))
 
 
 embedder = get_registry().get("fastembed").create()

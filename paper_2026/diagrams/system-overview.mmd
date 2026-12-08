@@ -1,0 +1,27 @@
+%%{ init: { "theme": "neutral", "flowchart": { "wrappingWidth": 320 }, "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#ffffff",
+    "primaryTextColor": "#1f2328",
+    "lineColor": "#1f2328",
+    "secondaryColor": "#e5f1ff",
+    "tertiaryColor": "#f8fcff",
+    "nodeBorder": "#1f2328",
+    "edgeLabelBackground": "#ffffff"
+} } }%%
+%% Two stacked lanes. The access lane is declared first so that Mermaid renders it second
+flowchart TB
+    subgraph access["Access for people and AI agents"]
+        direction LR
+        mcp["<b>MCP server</b><br/>Hybrid search of examples and schema<br/>SPARQL tools<br/>MCP Apps widgets"]
+        mcp --> agent["<b>Chat agent and UI</b><br/>Pydantic AI"]
+        mcp --> clients["<b>Any MCP client</b>"]
+    end
+
+    subgraph build["Knowledge graph, updated every week"]
+        direction LR
+        sources["<b>Training registries</b><br/>ELIXIR TeSS · JSON-LD dumps<br/>Galaxy Training Network · pages<br/>SciLifeLab portal · JSON API"]
+        sources --> harvest["<b>Harvesters</b><br/>Bioschemas to Turtle<br/>validated in staging"]
+        harvest --> kg["<b>QLever SPARQL endpoint</b><br/>One named graph per source<br/>VoID schema and examples"]
+    end
+
+    build -- SPARQL --> access

@@ -119,7 +119,7 @@ services:
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
-      # Embedding model (1.1 GB) downloaded on the first start only
+      # Embedding model (135 MB) downloaded on the first start only
       - fastembed-cache:/cache/fastembed
     depends_on:
       generate-metadata:
