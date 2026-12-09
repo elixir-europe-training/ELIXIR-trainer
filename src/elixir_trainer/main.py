@@ -19,9 +19,9 @@ from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.toolsets import ToolsetTool
 from pydantic_ai.ui.ag_ui import AGUIAdapter
 
-from elixir_training_mcp.config import settings
-from elixir_training_mcp.mcp_server import mcp
-from elixir_training_mcp.vectordb import init_index
+from elixir_trainer.config import settings
+from elixir_trainer.mcp_server import mcp
+from elixir_trainer.vectordb import init_index
 
 # Logs of all libraries in the uvicorn style, without a line per HTTP request
 setup_logging()

@@ -18,9 +18,9 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from typing_extensions import TypedDict
 
-from elixir_training_mcp import __version__
-from elixir_training_mcp.sparql import ClassSchema, QueryExample, bindings, query_sparql
-from elixir_training_mcp.vectordb import DocType, search
+from elixir_trainer import __version__
+from elixir_trainer.sparql import ClassSchema, QueryExample, bindings, query_sparql
+from elixir_trainer.vectordb import DocType, search
 
 MAX_RESULT_ROWS = 50
 WIDGETS = Path(__file__).parent / "widgets"

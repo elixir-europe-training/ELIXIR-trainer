@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-The package lives under `src/elixir_training_mcp/`:
+The package lives under `src/elixir_trainer/`:
 
 - `main.py`: FastAPI app serving the MCP server on `/mcp`, a Pydantic AI agent over AG-UI on `/chat`, and the light-chat UI on `/`. The `cli()` entry point starts it with uvicorn, or the MCP server alone with `--stdio`.
 - `mcp_server.py`: MCP server (`MCPServer` of the MCP SDK v2) with the `get_sparql_examples`, `get_sparql_schema` and `execute_sparql_query` tools, and the `show_trainings`, `show_instructors_map` and `show_courses_by_organization` MCP App tools (`Apps` extension).

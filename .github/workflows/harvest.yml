@@ -4,7 +4,7 @@ name: Harvest check
 on:
   pull_request:
     paths:
-      - "src/elixir_training_mcp/harvest/**"
+      - "src/elixir_trainer/harvest/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/harvest.yml"

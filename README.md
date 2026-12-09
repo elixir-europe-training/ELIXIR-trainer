@@ -1,9 +1,5 @@
 # TRAINER: Training Resources AI-driveN Exploration Repository
 
-[![PyPI - Version](https://img.shields.io/pypi/v/elixir-training-mcp.svg?logo=pypi&label=PyPI&logoColor=silver)](https://pypi.org/project/elixir-training-mcp/)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/elixir-training-mcp.svg?logo=python&label=Python&logoColor=silver)](https://pypi.org/project/elixir-training-mcp/)
-[![Generate paper PDF](https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-metadata/actions/workflows/paper.yml/badge.svg)](https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-metadata/actions/workflows/paper.yml)
-
 From ELIXIR BioHackathon Europe 2026 Project 15: A knowledge graph of learning resources in practice.
 Follows on from 2025 Project 18: Mining the potential of knowledge graphs for metadata on training.
 
@@ -30,19 +26,19 @@ Or run each harvester (TeSS is downloaded from its `materials.jsonld` and `event
 Harvest TeSS:
 
 ```sh
-uv run src/elixir_training_mcp/harvest/harvest_tess.py
+uv run src/elixir_trainer/harvest/harvest_tess.py
 ```
 
 Harvest GTN:
 
 ```sh
-uv run src/elixir_training_mcp/harvest/harvest_gtn.py
+uv run src/elixir_trainer/harvest/harvest_gtn.py
 ```
 
 Harvest the [SciLifeLab Training Portal](https://training.scilifelab.se) (events and catalogue courses):
 
 ```sh
-uv run src/elixir_training_mcp/harvest/harvest_scilifelab.py
+uv run src/elixir_trainer/harvest/harvest_scilifelab.py
 ```
 
 
@@ -194,62 +190,6 @@ Check lint and types:
 ```sh
 uv run --group dev ruff check src
 uv run --group dev mypy src
-```
-
-### 🔌 Connect client to MCP server
-
-Follow the instructions of your favorite chat client.
-
-To add a new MCP server to [**VSCode GitHub Copilot**](https://code.visualstudio.com/docs/copilot/overview):
-
-- Install the [`GitHub.copilot`](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) extension
-- Open the Command Palette (`ctrl+shift+p` or `cmd+shift+p`)
-- Search for `MCP: Add Server...`
-  - Choose `STDIO`, and provide the command: `uvx --from elixir-training-mcp elixir-trainer --stdio`
-  - Or choose `HTTP`, and provide the MCP server URL, e.g. http://localhost:8000/mcp
-
-To use it with STDIO transport, your VSCode `mcp.json` should look like:
-
-```json
-{
-   "servers": {
-      "elixir-training-mcp": {
-         "type": "stdio",
-         "command": "uvx",
-         "args": ["--from", "elixir-training-mcp", "elixir-trainer", "--stdio"]
-      }
-   }
-}
-```
-
-> [!TIP]
->
-> You can use a local folder for development:
->
-> ```json
-> {
->    "servers": {
->       "elixir-training-mcp": {
->          "type": "stdio",
->          "cwd": "~/dev/ELIXIR-TrP-KG-training-metadata",
->          "command": "uv",
->          "args": ["run", "elixir-trainer", "--stdio"]
->       }
->    }
-> }
-> ```
-
-You can also connect to a running server using Streamable HTTP:
-
-```json
-{
-    "servers": {
-        "elixir-training-mcp-http": {
-            "url": "http://localhost:8000/mcp",
-            "type": "http"
-        }
-    }
-}
 ```
 
 ## Generate biohackrxiv PDF

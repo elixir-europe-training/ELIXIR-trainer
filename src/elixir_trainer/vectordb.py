@@ -13,8 +13,8 @@ from fastembed.common.model_description import ModelSource, PoolingType
 from lancedb.embeddings import TextEmbeddingFunction, get_registry, register
 from lancedb.pydantic import LanceModel, Vector
 
-from elixir_training_mcp.config import settings
-from elixir_training_mcp.sparql import load_classes_schema, load_examples
+from elixir_trainer.config import settings
+from elixir_trainer.sparql import load_classes_schema, load_examples
 
 logger = logging.getLogger(__name__)
 

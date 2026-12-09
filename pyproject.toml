@@ -64,15 +64,15 @@ Tracker = "https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-meta
 Source = "https://github.com/elixir-europe-training/ELIXIR-TrP-KG-training-metadata"
 
 [project.scripts]
-elixir-trainer = "elixir_training_mcp.main:cli"
-elixir-trainer-harvest = "elixir_training_mcp.harvest.run:cli"
+elixir-trainer = "elixir_trainer.main:cli"
+elixir-trainer-harvest = "elixir_trainer.harvest.run:cli"
 
 ## TOOLS
 [tool.hatch.version]
-path = "src/elixir_training_mcp/__init__.py"
+path = "src/elixir_trainer/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/elixir_training_mcp"]
+packages = ["src/elixir_trainer"]
 
 
 # [tool.hatch.metadata]

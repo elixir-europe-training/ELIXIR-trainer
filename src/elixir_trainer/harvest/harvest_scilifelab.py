@@ -21,7 +21,7 @@ from typing import Any
 import httpx
 from rdflib import Graph
 
-from elixir_training_mcp.harvest.harvest_tess import JSONLD_ACCEPT, SCHEMA, USER_AGENT, to_https_schema
+from elixir_trainer.harvest.harvest_tess import JSONLD_ACCEPT, SCHEMA, USER_AGENT, to_https_schema
 
 BASE_URL = "https://training.scilifelab.se"
 OUTPUT_TTL = Path("data/scilifelab_harvest.ttl")

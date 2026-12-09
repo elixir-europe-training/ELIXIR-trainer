@@ -6,7 +6,7 @@ from typing import Any
 import httpx
 from typing_extensions import TypedDict
 
-from elixir_training_mcp.config import settings
+from elixir_trainer.config import settings
 
 PREFIXES = {
     "schema": "https://schema.org/",

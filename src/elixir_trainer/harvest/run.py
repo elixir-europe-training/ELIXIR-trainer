@@ -20,9 +20,9 @@ from typing import Any
 import httpx
 from rdflib import Graph
 
-from elixir_training_mcp.harvest.harvest_gtn import harvest_gtn
-from elixir_training_mcp.harvest.harvest_scilifelab import harvest_scilifelab
-from elixir_training_mcp.harvest.harvest_tess import harvest_tess_data
+from elixir_trainer.harvest.harvest_gtn import harvest_gtn
+from elixir_trainer.harvest.harvest_scilifelab import harvest_scilifelab
+from elixir_trainer.harvest.harvest_tess import harvest_tess_data
 
 # Harvester of each source, called with the staging directory, and the Turtle file it produces
 SOURCES: dict[str, tuple[Callable[[Path], Graph], str]] = {
@@ -75,7 +75,7 @@ def harvest_with_retries(source: str, staging: Path) -> Graph:
 def fingerprint(source: str, e: Exception) -> str:
     """Identify a failure by its source, exception type and innermost frame in our code, so the same failure
     recurring every week is reported in the same GitHub issue"""
-    frames = [f for f in traceback.extract_tb(e.__traceback__) if "elixir_training_mcp" in f.filename]
+    frames = [f for f in traceback.extract_tb(e.__traceback__) if "elixir_trainer" in f.filename]
     location = f"{Path(frames[-1].filename).name}:{frames[-1].name}" if frames else ""
     return hashlib.sha256(f"{source}|{type(e).__name__}|{location}".encode()).hexdigest()[:12]
 
