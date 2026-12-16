@@ -8,10 +8,10 @@ tags:
 authors:
   - name: Vincent Emonet
     orcid: 0000-0002-1501-1082
-    affiliation: 2
+    affiliation: 1
     role: Software, Data curation, Validation, Writing, Conceptualization, Funding acquisition, Supervision
   - name: Phil Reed
-    affiliation: 4
+    affiliation: 2
     orcid: 0000-0002-4479-715X
     role: Data curation, Resources, Validation, Writing, Conceptualization, Supervision
   - name: Panayiotis Smeros
