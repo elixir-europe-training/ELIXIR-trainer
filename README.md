@@ -94,7 +94,7 @@ Configure the agent in a `.env` file, it uses an OpenAI-compatible endpoint ([Op
 OPENAI_API_KEY=sk-or-...
 # Optional
 OPENAI_BASE_URL=https://openrouter.ai/api/v1
-MODELS=deepseek/deepseek-v4.1-flash-1017,mistralai/mistral-large-4-0
+MODELS=mistralai/mistral-5-nano,deepseek/deepseek-v4.1-flash-1214
 SPARQL_ENDPOINT_URL=http://localhost:7001
 # Public hostnames of the app, when deployed behind a reverse proxy
 ALLOWED_HOSTS=training.example.org
