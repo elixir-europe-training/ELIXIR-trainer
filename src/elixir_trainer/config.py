@@ -39,6 +39,8 @@ class Settings(BaseSettings):
         "anthropic/claude-haiku-5.5",
         "openai/gpt-6-luna",
     ]
+    # Number of last turns (a user prompt and its answer) of a conversation sent to the model, older ones are dropped
+    max_history_turns: int = 10
 
     # Public hostnames of the app, e.g. `training.example.org`, accepted by the MCP DNS rebinding protection
     allowed_hosts: CommaList = [

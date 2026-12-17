@@ -13,7 +13,8 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from light_chat_ui import chat_router, setup_logging
 from light_chat_ui.mcp_apps import PROXIED_REQUEST, UIToolset, proxied_response, ui_meta
 from mcp.server.transport_security import TransportSecuritySettings
-from pydantic_ai import Agent, RunContext
+from pydantic_ai import Agent, ModelMessage, ModelRequest, RunContext, UserPromptPart
+from pydantic_ai.capabilities import ProcessHistory
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.toolsets import ToolsetTool
@@ -39,10 +40,23 @@ class AppsToolset(UIToolset):
         return result if ui_meta(tool).get("resourceUri") else result.return_value
 
 
+def keep_last_turns(messages: list[ModelMessage]) -> list[ModelMessage]:
+    """Only send the last turns of a long conversation to the model, a turn being a user prompt with the responses
+    and tool calls answering it. Cutting at a user prompt keeps each tool call with its result"""
+    turn_starts = [
+        i
+        for i, message in enumerate(messages)
+        if isinstance(message, ModelRequest) and any(isinstance(part, UserPromptPart) for part in message.parts)
+    ]
+    if len(turn_starts) <= settings.max_history_turns:
+        return messages
+    return messages[turn_starts[-settings.max_history_turns] :]
+
+
 # The MCP server of this app, called in-process by the agent
 toolsets: list[UIToolset] = [AppsToolset(mcp, id=mcp.name)]
 # Failed tool calls are sent back to the model a few times, e.g. to fix an invalid SPARQL query
-agent = Agent(toolsets=toolsets, deps_type=str, retries={"tools": 3})
+agent = Agent(toolsets=toolsets, deps_type=str, retries={"tools": 3}, capabilities=[ProcessHistory(keep_last_turns)])
 provider = OpenAIProvider(
     base_url=settings.openai_base_url,
     api_key=settings.openai_api_key.get_secret_value() if settings.openai_api_key else None,
